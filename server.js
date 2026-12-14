@@ -1,7 +1,7 @@
 const http = require('node:http')
 const fs = require('node:fs/promises')
-const mime = {html:'text/html',js:'text/javascript',css:'text/css',png:'image/png'}
-const files = new Set('index.html delivery.html about.html commercial.html contact.html faq.html planning.html renovations.html residential.html services.html site.js style.css villa.png plans.png concepts.png'.split(' '))
+const mime = {webp:'image/webp',woff2:'font/woff2',txt:'text/plain',html:'text/html',js:'text/javascript',css:'text/css',png:'image/png'}
+const files = new Set('structure.webp office.webp courtyard.webp kitchen.webp house.webp team.webp manrope.woff2 manrope-license.txt index.html delivery.html about.html commercial.html contact.html faq.html planning.html renovations.html residential.html services.html site.js style.css villa.png plans.png concepts.png'.split(' '))
 
 
 function database(url) {

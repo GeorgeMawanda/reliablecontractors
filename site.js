@@ -39,3 +39,34 @@ document.querySelector('#send').href='mailto:frankkalibbala08@gmail.com?subject=
 review.hidden=false;review.scrollIntoView({block:'nearest'})}
 }
 setup()
+for(const gallery of document.querySelectorAll('.gallery')){
+  const slides=[
+    ['courtyard','Courtyard apartments','Planted walkways lead from a shared garden to private terraces. Deep balconies shade the rooms and give each home an outdoor living space.','residential','Residential construction','Brick apartments around a tropical courtyard'],
+    ['office','A corner office building','Tall bronze fins shade the glass frontage. At street level, a double-height lobby gives visitors a clear view of the entrance from either approach.','commercial','Commercial construction','Glazed corner lobby with bronze sun screens'],
+    ['kitchen','A garden kitchen','Timber cabinets and a stone island bring the cooking and dining areas together. Sliding doors extend the room into a sheltered garden.','renovations','Renovations and extensions','Sunlit kitchen with timber cabinets and a stone island'],
+    ['house','A hillside home','Deep roof overhangs protect the upper terrace. Below, broad openings connect the family rooms to a shaded veranda on the lawn.','residential','Residential construction','Two-storey home with a deep terrace and lawn']
+  ]
+  let position=0, start
+  const [prev,next]=gallery.querySelectorAll('button')
+  function step(delta){
+    position=(position+delta+slides.length)%slides.length
+    const [photo,title,description,page,label,alt]=slides[position]
+    const img=gallery.querySelector('img'),link=gallery.querySelector('a')
+    img.src=photo+'.webp'
+    img.alt=alt
+    gallery.querySelector('h2').textContent=title
+    gallery.querySelector('p').textContent=description
+    link.href=page+'.html'
+    link.firstChild.nodeValue=label+' '
+    gallery.querySelector('.controls span').textContent='0'+(position+1)+' / 04'
+  }
+  prev.onclick=()=>step(-1)
+  next.onclick=()=>step(1)
+  gallery.onkeydown=e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+  }
+  const scene=gallery.querySelector('.scene')
+  scene.onpointerdown=e=>{start=e.clientX;scene.setPointerCapture(e.pointerId)}
+  scene.onpointerup=e=>{if(Math.abs(e.clientX-start)>48)step(e.clientX<start?1:-1)}
+  scene.ondragstart=()=>false
+}
