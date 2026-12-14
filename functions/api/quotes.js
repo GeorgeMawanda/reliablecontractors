@@ -9,12 +9,12 @@ export async function onRequest({request}) {
   if (length > 24000) return reply(413,'Too large')
   try {
     const response = await fetch('https://reliable-contractors.onrender.com/api/quotes', {
-      method:'POST', redirect:'error', headers:{'Content-Type':'application/json'}, body:request.body
+      method:'POST', redirect:'manual', headers:{'Content-Type':'application/json'}, body:await request.arrayBuffer()
     })
     if (response.status === 201) return reply(201,'Saved')
     if ([400,413,415,429].includes(response.status)) return reply(response.status,'Check request')
     return reply(503,'Quote service unavailable')
-  } catch {
+  } catch (error) { console.error(error.message)
     return reply(502,'Delivery unconfirmed')
   }
 }
