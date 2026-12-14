@@ -1,7 +1,7 @@
 const http = require('node:http')
 const fs = require('node:fs/promises')
 const mime = {html:'text/html',js:'text/javascript',css:'text/css',png:'image/png'}
-const files = new Set('index.html about.html commercial.html contact.html faq.html planning.html renovations.html residential.html services.html site.js style.css villa.png plans.png concepts.png'.split(' '))
+const files = new Set('index.html delivery.html about.html commercial.html contact.html faq.html planning.html renovations.html residential.html services.html site.js style.css villa.png plans.png concepts.png'.split(' '))
 
 
 function database(url) {
@@ -26,6 +26,8 @@ function createServer(send = fetch, env = process.env, db = database(env.DATABAS
       }
       if (path !== '/api/quotes' || req.method !== 'POST') return finish(404,'Not found')
       if (req.headers['content-type'] !== 'application/json') return finish(415,'Expected JSON')
+      let data = req.body
+      if (data === undefined) {
       let size = 0
       const chunks = []
       for await (const chunk of req) {
@@ -33,9 +35,9 @@ function createServer(send = fetch, env = process.env, db = database(env.DATABAS
         if (size > 24000) return finish(413,'Too large')
         chunks.push(chunk)
       }
-      let data
       try { data = JSON.parse(Buffer.concat(chunks).toString()) }
       catch { return finish(400,'Invalid JSON') }
+      } else if (Buffer.byteLength(JSON.stringify(data)) > 24000) return finish(413,'Too large')
       const fields = ['type','client','phone','site','budget','start','details']
       for (const field of fields) {
         const value = data?.[field] ?? ''

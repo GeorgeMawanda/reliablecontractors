@@ -17,3 +17,13 @@ footer .split{padding:58px 0;align-items:start}footer .brand{width:fit-content}f
 #contact .split{align-items:start}#contact p{max-width:540px;margin-bottom:24px}#contact a{overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}select{width:100%;padding:13px 32px 13px 12px;margin-top:5px;border:1px solid #68737b;border-radius:4px;background:#1c2934;color:white;font:inherit;appearance:none}.select{position:relative}.select:after{position:absolute;content:'';right:16px;bottom:22px;width:7px;height:7px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}textarea{resize:vertical}form>*{min-width:0}#draft{white-space:pre-wrap;overflow-wrap:anywhere}#review{background:#243441;padding:20px}#review a.btn{display:inline-flex;color:var(--ink);font-size:16px}#review a.btn:hover{color:var(--ink)}.tip{margin-top:35px;padding-left:19px;border-left:3px solid var(--gold)}
 @media(max-width:1050px){.feature .split{grid-template-columns:1fr 1fr}.feature .visual{height:auto;aspect-ratio:.85}}
 @media(max-width:900px){.grid{gap:40px}.visual{aspect-ratio:1.6}.feature .split,.guide{grid-template-columns:1fr;gap:0}.feature .visual{aspect-ratio:1.35}.feature .copy{padding:42px 0}.cta,.pair{display:grid;grid-template-columns:1fr}.cta .btn{justify-self:start}.guide>div:first-child{margin-bottom:24px}.pagehead{padding:46px 0}.section{padding:50px 0}footer .row span{display:block}.split>*{min-width:0}}
+
+.delivery{background:var(--ink);color:white}
+.delivery .tag,.milestones strong{color:var(--gold)}
+.delivery p{max-width:68ch;color:#e1e8ee;margin:0 0 28px}
+.delivery h2{max-width:26ch;color:white}
+.milestones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:36px}
+.milestones>div{border-top:2px solid var(--ink);padding-top:20px}
+.milestones strong{background:var(--ink);padding:6px 10px;display:inline-block}
+.milestones p{max-width:52ch}
+@media(min-width:961px) and (max-width:1240px){header nav{gap:14px;font-size:14px}header .row{width:95%}}

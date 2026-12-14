@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "npm test && node build.js",
+  "outputDirectory": "public"
+}
