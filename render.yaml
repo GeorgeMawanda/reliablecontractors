@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: reliable-contractors
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: reliable-quotes
+          property: connectionString
+      - key: QUOTE_TO
+        value: frankkalibbala08@gmail.com
+databases:
+  - name: reliable-quotes
+    plan: free
+    ipAllowList: []

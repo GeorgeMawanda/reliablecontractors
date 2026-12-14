@@ -1,0 +1,41 @@
+
+function setup(){
+const nav=document.querySelector('nav'),menu=document.querySelector('#menu');
+function toggle(show){nav.classList.toggle('open',show);menu.setAttribute('aria-expanded',show)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+const boxes=[...document.querySelectorAll('.check input')];
+function update(){const n=boxes.filter(b=>b.checked).length;document.querySelector('progress').value=n;document.querySelector('#count').textContent=n+' of 6 prepared'}
+if(boxes.length){boxes.forEach(b=>b.onchange=update);update()}
+const form=document.querySelector('form');if(!form)return;
+const sel=form.elements.namedItem('type'),review=document.querySelector('#review'),draft=document.querySelector('#draft');
+const type=new URLSearchParams(location.search||location.hash.split('?')[1]).get('type');
+if([...sel.options].some(o=>o.value===type))sel.value=type;
+
+const direct=document.querySelector('#direct'),status=document.querySelector('#status');
+direct.hidden=location.protocol==='file:';
+form.oninput=()=>{review.hidden=true;status.textContent='';direct.disabled=false};
+direct.onclick=async()=>{
+  if(!form.reportValidity())return;
+  const body=JSON.stringify(Object.fromEntries(new FormData(form)));
+  direct.disabled=true;
+  status.textContent='Sending...';
+  const controls=[...form.elements].filter(el=>el!==direct);
+  controls.forEach(el=>el.disabled=true);
+  try {
+    const result=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body});
+    if(result.status===201)status.textContent='Thank you. Your quote request has been saved.';
+    else {
+      status.textContent=result.status===400?'Check the phone number and field lengths.':'Unable to send directly. Please use your email app.';
+      direct.disabled=false;
+    }
+  } catch {
+    status.textContent='Delivery unconfirmed. Please call us to check.';
+    direct.disabled=false;
+  } finally { controls.forEach(el=>el.disabled=false) }
+};
+form.onsubmit=e=>{e.preventDefault();const f=new FormData(form),kind=sel.selectedOptions[0].text;
+draft.textContent=['Hello Reliable Contractors,','I would like to discuss the following project.',kind,'Location: '+f.get('site'),'Budget (UGX): '+(f.get('budget')||'To discuss'),'Preferred start: '+(f.get('start')||'Flexible'),f.get('details'),f.get('client'),f.get('phone')].join('\n');
+document.querySelector('#send').href='mailto:frankkalibbala08@gmail.com?subject='+encodeURIComponent(kind+' enquiry in '+f.get('site'))+'&body='+encodeURIComponent(draft.textContent);
+review.hidden=false;review.scrollIntoView({block:'nearest'})}
+}
+setup()
